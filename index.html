@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NavyMart — Store Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spline+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">N</div>
+        <div class="brand-text">
+          <span class="brand-name">NavyMart</span>
+          <span class="brand-sub">for seller</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Main navigation">
+        <button type="button" class="nav-item active" data-section="products">
+          <span class="nav-icon" aria-hidden="true">▦</span>
+          <span>Products</span>
+        </button>
+        <button type="button" class="nav-item" data-section="dashboard">
+          <span class="nav-icon" aria-hidden="true">▤</span>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-item" data-section="orders">
+          <span class="nav-icon" aria-hidden="true">◔</span>
+          <span>Orders</span>
+        </button>
+        <button type="button" class="nav-item" data-section="settings">
+          <span class="nav-icon" aria-hidden="true">⚙</span>
+          <span>Settings</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-user">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="user-label">user</span>
+          <div class="user-avatar" aria-label="User avatar">U</div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section id="section-products" class="page-section active">
+          <div class="page-header">
+            <div>
+              <p class="eyebrow">STORE MANAGEMENT</p>
+              <h1 class="page-title">Products</h1>
+              <p class="page-subtitle">Manage your catalog and keep your inventory up to date.</p>
+            </div>
+            <button type="button" id="openAddModalBtn" class="btn-primary">
+              + Add Product
+            </button>
+          </div>
+
+          <div class="toolbar">
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Search products..."
+                aria-label="Search products"
+              />
+            </div>
+            <span id="productCount" class="product-count">0 products</span>
+          </div>
+
+          <div id="statusBanner" class="status-banner hidden" role="status"></div>
+
+          <div id="productsGrid" class="products-grid">
+            <!-- Product cards rendered via JavaScript -->
+          </div>
+        </section>
+
+        <section id="section-dashboard" class="page-section">
+          <p class="eyebrow">OVERVIEW</p>
+          <h2 class="section-title">Dashboard</h2>
+          <p class="page-subtitle">Store summary is connected to your live product catalog.</p>
+        </section>
+
+        <section id="section-orders" class="page-section">
+          <p class="eyebrow">FULFILLMENT</p>
+          <h2 class="section-title">Orders</h2>
+          <p class="page-subtitle">Order management view is ready for future integration.</p>
+        </section>
+
+        <section id="section-settings" class="page-section">
+          <p class="eyebrow">CONFIGURATION</p>
+          <h2 class="section-title">Settings</h2>
+          <p class="page-subtitle">Manage seller preferences and storefront options.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Product Modal -->
+  <div id="productModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p id="modalEyebrow" class="eyebrow">NEW INVENTORY</p>
+          <h2 id="modalTitle" class="modal-title">Add product</h2>
+        </div>
+        <button type="button" id="closeModalBtn" class="icon-btn" aria-label="Close modal">✕</button>
+      </div>
+
+      <form id="productForm" class="modal-form">
+        <input type="hidden" id="productId" />
+
+        <div class="form-group">
+          <label for="productTitle">Product name</label>
+          <input
+            type="text"
+            id="productTitle"
+            name="title"
+            placeholder="e.g. Wireless Earbuds"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="productPrice">Price (USD)</label>
+            <input
+              type="number"
+              id="productPrice"
+              name="price"
+              step="0.01"
+              min="0.01"
+              placeholder="0.00"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="productCategory">Category</label>
+            <select id="productCategory" name="category" required>
+              <option value="electronics">electronics</option>
+              <option value="jewelery">jewelery</option>
+              <option value="men's clothing">men's clothing</option>
+              <option value="women's clothing">women's clothing</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="productImage">Image URL</label>
+          <input
+            type="url"
+            id="productImage"
+            name="image"
+            placeholder="https://..."
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="productDescription">Description</label>
+          <textarea
+            id="productDescription"
+            name="description"
+            rows="4"
+            placeholder="Describe this product..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelModalBtn" class="btn-secondary">Cancel</button>
+          <button type="submit" id="submitModalBtn" class="btn-primary">Add product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
